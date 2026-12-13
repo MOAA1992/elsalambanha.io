@@ -3,61 +3,83 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>* {
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#ff758c">
+
+<title>مدرستك بتحبك ❤️</title>
+
+<style>
+
+/* RESET */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+}
+
 body {
     min-height: 100vh;
-    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+
+    padding: 15px;
     overflow-x: hidden;
+
     position: relative;
     isolation: isolate;
 
     font-family: Tahoma, Arial, sans-serif;
 
+    background-color: #ff758c;
+
     background-image:
         linear-gradient(
             45deg,
-            rgba(255,117,140,0.55),
-            rgba(255,126,179,0.55),
-            rgba(196,113,237,0.55),
-            rgba(246,79,89,0.55)
+            rgba(255,117,140,0.65),
+            rgba(255,126,179,0.65),
+            rgba(196,113,237,0.65),
+            rgba(246,79,89,0.65)
         ),
         url("background.jpeg");
 
     background-size: 200% 400%, auto;
     background-position: 0% 50%, center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
 
-    animation: gradient 2s ease infinite;
+    animation: gradient 1s ease infinite;
 }
 
-/* Animated background */
+/* BACKGROUND ANIMATION */
 @keyframes gradient {
     0% {
         background-position: 0% 50%, center;
     }
+
     50% {
         background-position: 100% 50%, center;
     }
+
     100% {
         background-position: 0% 50%, center;
     }
 }
 
-/* Floating emoji layer */
+/* FLOATING EMOJI LAYER */
 .emoji-layer {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
@@ -66,71 +88,86 @@ body {
 .floating-emoji {
     position: absolute;
     display: block;
+
     font-size: var(--size, 30px);
-    opacity: 1;
-    animation: float var(--duration, 8s) ease-in-out infinite;
+    opacity: 0.7;
+
+    animation:
+        float var(--duration, 2s)
+        ease-in-out infinite;
+
     animation-delay: var(--delay, 0s);
-    will-change: transform;
+    pointer-events: none;
 }
 
-/* Different floating directions */
+/* FLOAT ANIMATION */
 @keyframes float {
-    0% {
-        transform: translate(0, 0) rotate(0deg) scale(0.8);
-    }
-    25% {
-        transform: translate(25px, -45px) rotate(20deg) scale(1.2);
-    }
-    50% {
-        transform: translate(-15px, -85px) rotate(-20deg) scale(1);
-    }
-    75% {
-        transform: translate(30px, -40px) rotate(15deg) scale(1.15);
-    }
-    100% {
-        transform: translate(0, 0) rotate(0deg) scale(0.8);
-    }
-}
-
-/* Extra floating animation */
-@keyframes floatSide {
     0%, 100% {
-        transform: translateY(0) translateX(0) rotate(0);
+        transform: translate(0, 0) rotate(0deg) scale(0.8);
     }
+
+    25% {
+        transform: translate(20px, -35px) rotate(15deg) scale(1.1);
+    }
+
     50% {
-        transform: translateY(-65px) translateX(35px) rotate(180deg);
+        transform: translate(-10px, -65px) rotate(-15deg) scale(1);
+    }
+
+    75% {
+        transform: translate(20px, -30px) rotate(10deg) scale(1.1);
     }
 }
 
-/* Main container */
+/* MAIN CONTAINER */
 .container {
     position: relative;
     z-index: 1;
 
-    width: 90%;
-    height: 30%;
+    width: 100%;
     max-width: 450px;
-    text-align: center;
-    padding: 30px 18px;
 
-    background: rgba(255,255,255,0.050);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    height: auto;
+
+    text-align: center;
+    padding: 25px 15px;
+
+    /* Fallback for old browsers */
+    background: rgba(255,255,255,0.85);
 
     border: 2px solid rgba(255,255,255,0.5);
-    border-radius: 30px;
+    border-radius: 25px;
 
-    box-shadow: 0 15px 45px rgba(80,0,40,0.2);
+    box-shadow:
+        0 15px 35px rgba(80,0,40,0.2);
 
-    animation: containerEnter 1.2s ease both,
-               containerFloat 1s ease-in-out 1s infinite;
+    animation:
+        containerEnter 1s ease both,
+        containerFloat 2s ease-in-out 1s infinite;
 }
 
+/* BLUR ONLY WHEN SUPPORTED */
+@supports (backdrop-filter: blur(10px)) {
+    .container {
+        background: rgba(255,255,255,0.25);
+        backdrop-filter: blur(10px);
+    }
+}
+
+@supports (-webkit-backdrop-filter: blur(10px)) {
+    .container {
+        background: rgba(255,255,255,0.25);
+        -webkit-backdrop-filter: blur(10px);
+    }
+}
+
+/* CONTAINER ANIMATION */
 @keyframes containerEnter {
     from {
         opacity: 0;
-        transform: translateY(70px) scale(0.85);
+        transform: translateY(50px) scale(0.9);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -139,39 +176,53 @@ body {
 
 @keyframes containerFloat {
     0%, 100% {
-        translate: 0 0;
+        transform: translateY(0);
     }
+
     50% {
-        translate: 0 -8px;
+        transform: translateY(-6px);
     }
 }
 
-/* Main header */
+/* MAIN HEADER */
 .main-header {
+    position: relative;
+
     color: white;
-    padding: 20px 10px;
+
+    padding: 18px 10px;
     border-radius: 20px;
 
-    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    background: linear-gradient(
+        135deg,
+        #ff416c,
+        #ff4b2b
+    );
 
-    box-shadow: 0 8px 20px rgba(255,50,80,0.3);
+    box-shadow:
+        0 8px 20px rgba(255,50,80,0.3);
+
     margin-bottom: 18px;
 
-    animation: headerEnter 1s ease both,
-               headerPulse 1.5s ease-in-out infinite;
+    animation:
+        headerEnter 1s ease both,
+        headerPulse 2s ease-in-out infinite;
 }
 
 .main-header h1 {
-    font-size: clamp(22px, 6vw, 30px);
+    font-size: 26px;
     line-height: 1.8;
-    animation: textGlow 5s ease-in-out infinite;
+
+    animation: textGlow 2s ease-in-out infinite;
 }
 
+/* HEADER ANIMATION */
 @keyframes headerEnter {
     from {
         opacity: 0;
-        transform: translateX(80px);
+        transform: translateX(50px);
     }
+
     to {
         opacity: 1;
         transform: translateX(0);
@@ -182,8 +233,9 @@ body {
     0%, 100% {
         box-shadow: 0 8px 20px rgba(255,50,80,0.3);
     }
+
     50% {
-        box-shadow: 0 8px 35px rgba(255,50,120,0.7);
+        box-shadow: 0 8px 30px rgba(255,50,120,0.6);
     }
 }
 
@@ -191,36 +243,43 @@ body {
     0%, 100% {
         text-shadow: 0 0 2px white;
     }
+
     50% {
-        text-shadow: 0 0 12px white, 0 0 20px pink;
+        text-shadow: 0 0 8px white, 0 0 12px pink;
     }
 }
 
-/* Second header */
+/* SECOND HEADER */
 .second-header {
+    position: relative;
+
     background: #fff0f5;
     color: #d63384;
-    padding: 20px 12px;
+
+    padding: 18px 10px;
     border-radius: 20px;
+
     margin-bottom: 18px;
 
-    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.1);
 
-    animation: secondEnter 1.2s ease both,
-               secondPulse 1.5s ease-in-out infinite;
-    animation-delay: 0.3s, 1.5s;
+    animation:
+        secondEnter 1.2s ease both,
+        secondPulse 2s ease-in-out 1.2s infinite;
 }
 
 .second-header h1 {
-    font-size: clamp(23px, 6vw, 29px);
+    font-size: 25px;
     line-height: 1.8;
 }
 
 @keyframes secondEnter {
     from {
         opacity: 0;
-        transform: scale(0.5);
+        transform: scale(0.8);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -231,16 +290,20 @@ body {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
-        transform: scale(1.035);
+        transform: scale(1.02);
     }
 }
 
-/* Greeting */
+/* GREETING */
 .emojis {
-    font-size: 30px;
+    position: relative;
+
+    font-size: 27px;
     margin-bottom: 15px;
-    letter-spacing: 4px;
+
+    letter-spacing: 3px;
     line-height: 1.8;
 
     animation: greeting 1s ease-in-out infinite;
@@ -250,197 +313,200 @@ body {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-6px);
     }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
+/* MOBILE PHONES */
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
     .container {
-        width: 95%;
-        padding: 24px 14px;
+        width: 100%;
+        padding: 20px 12px;
     }
 
     .main-header,
     .second-header {
-        padding: 18px 10px;
+        padding: 15px 8px;
+    }
+
+    .main-header h1 {
+        font-size: 23px;
+    }
+
+    .second-header h1 {
+        font-size: 22px;
     }
 
     .floating-emoji {
-        opacity: 0.55;
+        opacity: 0.5;
     }
 }
 
-/* Accessibility */
+/* VERY SMALL PHONES */
+@media screen and (max-width: 350px) {
+
+    .main-header h1 {
+        font-size: 19px;
+    }
+
+    .second-header h1 {
+        font-size: 19px;
+    }
+
+    .emojis {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 15px 8px;
+    }
+}
+
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
+
 </style>
-
-<title>مدرستك بتحبك ❤️</title>
-
-
 </head>
 
 <body>
 
-<!-- Floating emojis around the screen -->
-<div class="emoji-layer" aria-hidden="true">
+<!-- FLOATING EMOJIS -->
 
-    <span class="floating-emoji"
-          style="top:5%;left:8%;--size:35px;--duration:7s;">❤️</span>
 
-    <span class="floating-emoji"
-          style="top:15%;left:85%;--size:28px;--duration:9s;--delay:1s;">🌸</span>
-
-    <span class="floating-emoji"
-          style="top:35%;left:4%;--size:32px;--duration:8s;--delay:2s;">🎈</span>
-
-    <span class="floating-emoji"
-          style="top:55%;left:92%;--size:38px;--duration:10s;">💖</span>
-
-    <span class="floating-emoji"
-          style="top:75%;left:10%;--size:30px;--duration:6s;--delay:2s;">🌷</span>
-
-    <span class="floating-emoji"
-          style="top:85%;left:80%;--size:34px;--duration:9s;--delay:1s;">🎉</span>
-
-    <span class="floating-emoji"
-          style="top:10%;left:48%;--size:25px;--duration:8s;">✨</span>
-
-    <span class="floating-emoji"
-          style="top:90%;left:45%;--size:28px;--duration:7s;--delay:3s;">🦋</span>
-
-    <span class="floating-emoji"
-          style="top:45%;left:15%;--size:25px;--duration:11s;">😍</span>
-
-    <span class="floating-emoji"
-          style="top:25%;left:95%;--size:30px;--duration:8s;--delay:2s;">🌞</span>
-
-    <span class="floating-emoji"
-          style="top:65%;left:3%;--size:32px;--duration:9s;">🪷</span>
-
-    <span class="floating-emoji"
-          style="top:70%;left:88%;--size:25px;--duration:7s;--delay:3s;">🥳</span>
-
-    <span class="floating-emoji"
-          style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
-
-    <span class="floating-emoji"
-          style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span>
-
-</div>
-
-<!-- Main content -->
 <div class="container">
 
     <div class="emojis second-header">
 
-    <span class="floating-emoji"
-          style="top:45%;left:15%;--size:25px;--duration:11s;">😍</span>
-
-    <span class="floating-emoji"
-          style="top:25%;left:95%;--size:30px;--duration:8s;--delay:2s;">🌞</span>
-
-    <span class="floating-emoji"
-          style="top:65%;left:3%;--size:32px;--duration:9s;">🪷</span>
-
-    🌞 يــومك سعيـــد
-
-    <span class="floating-emoji"
-          style="top:55%;left:92%;--size:38px;--duration:10s;">💖</span>
-
-    <span class="floating-emoji"
-          style="top:75%;left:10%;--size:30px;--duration:6s;--delay:2s;">🌷</span>
-
-    <span class="floating-emoji"
-          style="top:85%;left:80%;--size:34px;--duration:9s;--delay:1s;">🎉</span>
+        🌞 يــومك سعيـــد
 
     </div>
 
     <header class="main-header">
-        
-    <span class="floating-emoji"
-          style="top:5%;left:8%;--size:35px;--duration:7s;">❤️</span>
 
-    <span class="floating-emoji"
-          style="top:15%;left:85%;--size:28px;--duration:9s;--delay:1s;">🌸</span>
-
-    <span class="floating-emoji"
-          style="top:35%;left:4%;--size:32px;--duration:8s;--delay:2s;">🎈</span>
-
-    <span class="floating-emoji"
-          style="top:55%;left:92%;--size:38px;--duration:10s;">💖</span>
-    <h1>🌷 وكل سنة وأنت طيب 🌸🪷✨</h1>
-    <span class="floating-emoji"
-          style="top:75%;left:10%;--size:30px;--duration:6s;--delay:2s;">🌷</span>
-
-    <span class="floating-emoji"
-          style="top:85%;left:80%;--size:34px;--duration:9s;--delay:1s;">🎉</span>
-
-    <span class="floating-emoji"
-          style="top:10%;left:48%;--size:25px;--duration:8s;">✨</span>
-
-    <span class="floating-emoji"
-          style="top:90%;left:45%;--size:28px;--duration:7s;--delay:3s;">🦋</span>
+        <h1>
+            🌷 وكل سنة وأنت طيب ✨
+        </h1>
 
     </header>
 
     <section class="second-header">
+
         <h1>
-            <span class="floating-emoji"
-          style="top:70%;left:88%;--size:25px;--duration:7s;--delay:3s;">🥳</span>
+            🎉 مبروك كسبت معانا 🎁
+        </h1>
 
-    <span class="floating-emoji"
-          style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
-
-    <span class="floating-emoji"
-          style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span> مبروك كسبت معانا <span class="floating-emoji"
-          style="top:70%;left:88%;--size:25px;--duration:7s;--delay:3s;">🥳</span>
-
-    <span class="floating-emoji"
-          style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
-
-    <span class="floating-emoji"
-          style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span></h1>
     </section>
 
     <header class="main-header">
-        
-    <span class="floating-emoji"
-          style="top:45%;left:15%;--size:25px;--duration:11s;">😍</span>
 
-    <span class="floating-emoji"
-          style="top:25%;left:95%;--size:30px;--duration:8s;--delay:2s;">🌞</span>
-
-    <span class="floating-emoji"
-          style="top:65%;left:3%;--size:32px;--duration:9s;">🪷</span>
         <h1>
-            🎉🎁 🍵 باكو شاي <br>
-            علشان اللي راح مش قد اللي جاي
-            😎✨ 🥳🏆❤️
+            🎉🎁 🍵 باكو نسكويك علشان يدفيك <br>
         </h1>
-    <span class="floating-emoji"
-          style="top:70%;left:88%;--size:25px;--duration:7s;--delay:3s;">🥳</span>
 
-    <span class="floating-emoji"
-          style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
-
-    <span class="floating-emoji"
-          style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span>
-
-        
     </header>
+<div class="emoji-layer" aria-hidden="true">
 
-    <!-- <main class="content">
-    </main> -->
+    <span class="floating-emoji"
+    style="top:5%;left:8%;--size:35px;--duration:7s;">❤️</span>
+
+    <span class="floating-emoji"
+    style="top:15%;left:85%;--size:28px;--duration:9s;">🌸</span>
+
+    <span class="floating-emoji"
+    style="top:35%;left:4%;--size:32px;--duration:8s;">🎈</span>
+
+    <span class="floating-emoji"
+    style="top:55%;left:92%;--size:38px;--duration:10s;">💖</span>
+
+    <span class="floating-emoji"
+    style="top:75%;left:10%;--size:30px;--duration:6s;">🌷</span>
+
+    <span class="floating-emoji"
+    style="top:85%;left:80%;--size:34px;--duration:9s;">🎉</span>
+
+    <span class="floating-emoji"
+    style="top:10%;left:48%;--size:25px;--duration:8s;">✨</span>
+
+    <span class="floating-emoji"
+    style="top:90%;left:45%;--size:28px;--duration:7s;">🦋</span>
+
+    <span class="floating-emoji"
+    style="top:45%;left:15%;--size:25px;--duration:11s;">😍</span>
+
+    <span class="floating-emoji"
+    style="top:25%;left:95%;--size:30px;--duration:8s;">🌞</span>
+
+    <span class="floating-emoji"
+    style="top:65%;left:3%;--size:32px;--duration:9s;">🪷</span>
+
+    <span class="floating-emoji"
+    style="top:70%;left:88%;--size:25px;--duration:7s;">🥳</span>
+
+    <span class="floating-emoji"
+    style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
+
+    <span class="floating-emoji"
+    style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span>
+    <span class="floating-emoji"
+    style="top:5%;left:8%;--size:35px;--duration:7s;">❤️</span>
+
+    <span class="floating-emoji"
+    style="top:15%;left:85%;--size:28px;--duration:9s;">🌸</span>
+
+    <span class="floating-emoji"
+    style="top:35%;left:4%;--size:32px;--duration:8s;">🎈</span>
+
+    <span class="floating-emoji"
+    style="top:55%;left:92%;--size:38px;--duration:10s;">💖</span>
+
+    <span class="floating-emoji"
+    style="top:75%;left:10%;--size:30px;--duration:6s;">🌷</span>
+
+    <span class="floating-emoji"
+    style="top:85%;left:80%;--size:34px;--duration:9s;">🎉</span>
+
+    <span class="floating-emoji"
+    style="top:10%;left:48%;--size:25px;--duration:8s;">✨</span>
+
+    <span class="floating-emoji"
+    style="top:90%;left:45%;--size:28px;--duration:7s;">🦋</span>
+
+    <span class="floating-emoji"
+    style="top:45%;left:15%;--size:25px;--duration:11s;">😍</span>
+
+    <span class="floating-emoji"
+    style="top:25%;left:95%;--size:30px;--duration:8s;">🌞</span>
+
+    <span class="floating-emoji"
+    style="top:65%;left:3%;--size:32px;--duration:9s;">🪷</span>
+
+    <span class="floating-emoji"
+    style="top:70%;left:88%;--size:25px;--duration:7s;">🥳</span>
+
+    <span class="floating-emoji"
+    style="top:3%;left:65%;--size:30px;--duration:10s;">🎁</span>
+
+    <span class="floating-emoji"
+    style="top:95%;left:20%;--size:27px;--duration:8s;">💝</span>
+
+</div>
+
+<!-- MAIN CONTENT -->
 
 </div>
 
